@@ -1,38 +1,23 @@
-
 <?php
 include "config.php";
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update'])) {
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
-    $id = (int)$_POST['id'];
-    $name = trim($_POST['name']);
-    $email = trim($_POST['email']);
-    $phone = trim($_POST['phone']);
-    $course = trim($_POST['course']);
+    $id = $_POST['id'];
+    $title = $_POST['title'];
+    $author = $_POST['author'];
+    $category = $_POST['category'];
+    $price = $_POST['price'];
+    $quantity = $_POST['quantity'];
 
     $stmt = $conn->prepare(
-        "UPDATE personal_project
-         SET name = ?, email = ?, phone = ?, course = ?
-         WHERE id = ?"
+        "UPDATE books SET title=?, author=?, category=?, price=?, quantity=?
+         WHERE id=?"
     );
 
-    $stmt->bind_param(
-        "ssssi",
-        $name,
-        $email,
-        $phone,
-        $course,
-        $id
-    );
+    $stmt->execute([$title, $author, $category, $price, $quantity, $id]);
 
-    if ($stmt->execute()) {
-        header("Location: dashboard.php");
-        exit;
-    }
-
-    die("Update failed: " . $stmt->error);
+    header("Location: dashboard.php");
+    exit;
 }
-
-header("Location: dashboard.php");
-exit;
 ?>

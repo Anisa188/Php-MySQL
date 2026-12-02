@@ -1,24 +1,17 @@
 
 <?php
-include "config.php";
+require_once "config.php";
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id'])) {
+if ($_SERVER["REQUEST_METHOD"] === "POST"
+    && isset($_POST["id"])
+    && ctype_digit($_POST["id"])) {
 
-    $id = (int)$_POST['id'];
+    $id = (int) $_POST["id"];
 
-    $stmt = $conn->prepare(
-        "DELETE FROM personal_project WHERE id = ?"
-    );
-
-    $stmt->bind_param("i", $id);
-
-    if (!$stmt->execute()) {
-        die("Delete failed: " . $stmt->error);
-    }
-
-    $stmt->close();
+    $stmt = $conn->prepare("DELETE FROM books WHERE id = ?");
+    $stmt->execute([$id]);
 }
 
-header("Location: dashboard.php");
+header("Location: books.php");
 exit;
 ?>

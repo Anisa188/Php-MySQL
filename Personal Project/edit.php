@@ -1,102 +1,93 @@
 
 <?php
+
 include "config.php";
 
 $id = (int)($_GET['id'] ?? 0);
 
-$stmt = $conn->prepare(
-    "SELECT * FROM personal_project WHERE id = ?"
-);
-$stmt->bind_param("i", $id);
-$stmt->execute();
+$stmt = $conn->prepare("SELECT * FROM bookstore_db WHERE id = ?");
+$stmt->execute([$id]);
 
-$student = $stmt->get_result()->fetch_assoc();
+$book = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if (!$student) {
-    die("Student not found!");
+if(!$book) {
+    die("Book not found!");
 }
+
+if(isset($_POST['update'])) {
+
+    $title = $_POST['title'];
+    $author = $_POST['author'];
+    $category = $_POST['category'];
+    $price = $_POST['price'];
+    $quantity = $_POST['quantity'];
+
+    $sql = "UPDATE bookstore_db SET
+    title = ?,
+    author = ?,
+    category = ?,
+    price = ?,
+    quantity = ?
+    WHERE id = ?";
+
+    $stmt = $conn->prepare($sql);
+
+    $stmt->execute([
+        $title,
+        $author,
+        $category,
+        $price,
+        $quantity,
+        $id
+    ]);
+
+    header("Location: dashboard.php");
+    exit();
+}
+
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Edit Student</title>
-<link rel="stylesheet" href="style.css">
+    <title>Edit Book</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<nav class="navbar">
-    <a href="index.php" class="logo">Personal<span>Project.</span></a>
-    <div class="nav-links">
-        <a href="index.php">Home</a>
-        <a href="dashboard.php">Dashboard</a>
-        <a href="index.php#students">Students</a>
-    </div>
-</nav>
+<header>
+    <div class="logo">Pages & Puree</div>
+</header>
 
-<section class="contact">
-    <p class="section-label">STUDENT MANAGEMENT</p>
-    <h2>Edit Student</h2>
-    <p>Update the student's information below.</p>
-</section>
+<section class="page">
 
-<div class="form-panel">
+    <form class="form-box" method="POST">
 
-    <h2>Update Information</h2>
+        <h1>Edit Book</h1>
 
-    <form action="update.php" method="POST">
+        <input type="text" name="title"
+        value="<?= htmlspecialchars($book['title']) ?>" required>
 
-        <input type="hidden" name="id"
-               value="<?= $student['id'] ?>">
+        <input type="text" name="author"
+        value="<?= htmlspecialchars($book['author']) ?>" required>
 
-        <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" name="name"
-                   value="<?= htmlspecialchars($student['name']) ?>"
-                   required>
-        </div>
+        <input type="text" name="category"
+        value="<?= htmlspecialchars($book['category']) ?>" required>
 
-        <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" name="email"
-                   value="<?= htmlspecialchars($student['email']) ?>"
-                   required>
-        </div>
+        <input type="number" step="0.01" name="price"
+        value="<?= htmlspecialchars($book['price']) ?>" min="0" required>
 
-        <div class="form-group">
-            <label>Phone Number</label>
-            <input type="text" name="phone"
-                   value="<?= htmlspecialchars($student['phone']) ?>"
-                   required>
-        </div>
+        <input type="number" name="quantity"
+        value="<?= htmlspecialchars($book['quantity']) ?>" min="0" required>
 
-        <div class="form-group">
-            <label>Course</label>
-            <input type="text" name="course"
-                   value="<?= htmlspecialchars($student['course']) ?>"
-                   required>
-        </div>
-
-        <button type="submit" name="update" class="primary-button">
-            Update Student
+        <button type="submit" name="update">
+            Update Book
         </button>
 
-        <a href="dashboard.php" class="primary-button"
-           style="background:#77748e;margin-left:8px">
-            Cancel
-        </a>
-
     </form>
-</div>
 
-<br><br>
-
-<footer>
-    <h3>Personal Project.</h3>
-    <p>Student Management System</p>
-</footer>
+</section>
 
 </body>
 </html>

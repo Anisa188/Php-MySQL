@@ -1,21 +1,19 @@
 <?php
-$conn = new mysqli("localhost", "root", "", "personal_project");
+$host = "localhost";
+$dbname = "bookstore_db";
+$username = "root";
+$password = "";
 
-if ($conn->connect_error) {
-    die("Gabim në lidhje: " . $conn->connect_error);
+try {
+    $conn = new PDO(
+        "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
+        $username,
+        $password
+    );
+
+    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+} catch(PDOException $e) {
+    die("Connection failed: " . $e->getMessage());
 }
-
-$conn->set_charset("utf8mb4");
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    
-</body>
-</html>

@@ -1,115 +1,77 @@
 
 <?php
+
 include "config.php";
 
-$error = "";
+if(isset($_POST['submit'])) {
 
-if (isset($_POST['submit'])) {
-    $name = trim($_POST['name']);
-    $email = trim($_POST['email']);
-    $phone = trim($_POST['phone']);
-    $course = trim($_POST['course']);
+    $title = $_POST['title'];
+    $author = $_POST['author'];
+    $category = $_POST['category'];
+    $price = $_POST['price'];
+    $quantity = $_POST['quantity'];
 
-    if ($name && $email && $phone && $course) {
-        $stmt = $conn->prepare(
-            "INSERT INTO personal_project
-            (name, email, phone, course)
-            VALUES (?, ?, ?, ?)"
-        );
+    $sql = "INSERT INTO bookstore_db
+    (title, author, category, price, quantity)
+    VALUES (?, ?, ?, ?, ?)";
 
-        $stmt->bind_param("ssss", $name, $email, $phone, $course);
+    $stmt = $conn->prepare($sql);
 
-        if ($stmt->execute()) {
-            header("Location: dashboard.php");
-            exit;
-        }
+    $stmt->execute([
+        $title,
+        $author,
+        $category,
+        $price,
+        $quantity
+    ]);
 
-        $error = "Something went wrong!";
-    } else {
-        $error = "Please fill in all fields.";
-    }
+    header("Location: dashboard.php");
+    exit();
 }
+
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Add Student</title>
-<link rel="stylesheet" href="style.css">
+    <title>Add New Book</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<nav class="navbar">
-    <a href="index.php" class="logo">Personal<span>Project.</span></a>
-    <div class="nav-links">
-        <a href="index.php">Home</a>
-        <a href="dashboard.php">Dashboard</a>
-        <a href="index.php#students">Students</a>
-    </div>
-</nav>
+<header>
+    <div class="logo">Pages & Puree</div>
+</header>
 
-<section class="contact">
-    <p class="section-label">STUDENT REGISTRATION</p>
-    <h2>Add New Student</h2>
-    <p>Complete the form below to register a new student.</p>
-</section>
+<section class="page">
 
-<div class="form-panel">
+    <form class="form-box" method="POST">
 
-    <h2>Student Information</h2>
+        <h1>Add New Book</h1>
 
-    <?php if ($error): ?>
-        <p style="color:red;margin-bottom:15px">
-            <?= htmlspecialchars($error) ?>
-        </p>
-    <?php endif; ?>
+        <input type="text" name="title"
+        placeholder="Book Title" required>
 
-    <form method="POST">
+        <input type="text" name="author"
+        placeholder="Author" required>
 
-        <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" name="name"
-                   placeholder="Enter full name" required>
-        </div>
+        <input type="text" name="category"
+        placeholder="Category" required>
 
-        <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" name="email"
-                   placeholder="Enter email address" required>
-        </div>
+        <input type="number" step="0.01" name="price"
+        placeholder="Price" min="0" required>
 
-        <div class="form-group">
-            <label>Phone Number</label>
-            <input type="text" name="phone"
-                   placeholder="Enter phone number" required>
-        </div>
+        <input type="number" name="quantity"
+        placeholder="Quantity" min="0" required>
 
-        <div class="form-group">
-            <label>Course</label>
-            <input type="text" name="course"
-                   placeholder="Enter course" required>
-        </div>
-
-        <button type="submit" name="submit" class="primary-button">
-            Save Student
+        <button type="submit" name="submit">
+            Add Book
         </button>
 
-        <a href="dashboard.php" class="primary-button"
-           style="background:#77748e;margin-left:8px">
-            Cancel
-        </a>
-
     </form>
-</div>
 
-<br><br>
-
-<footer>
-    <h3>Personal Project.</h3>
-    <p>Student Management System</p>
-</footer>
+</section>
 
 </body>
 </html>

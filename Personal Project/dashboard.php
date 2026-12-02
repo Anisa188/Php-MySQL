@@ -1,103 +1,57 @@
 
 <?php
-include "config.php";
+require_once "config.php";
 
-$result = $conn->query("SELECT COUNT(*) AS total FROM personal_project");
-$total = $result->fetch_assoc()['total'];
-
-$students = $conn->query(
-    "SELECT * FROM personal_project ORDER BY id DESC LIMIT 5"
-);
+$totalBooks = $conn->query("SELECT COUNT(*) FROM books")->fetchColumn();
+$totalQuantity = $conn->query("SELECT COALESCE(SUM(quantity),0) FROM books")->fetchColumn();
+$totalCategories = $conn->query("SELECT COUNT(DISTINCT category) FROM books")->fetchColumn();
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Admin Dashboard</title>
-<link rel="stylesheet" href="style.css">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<nav class="navbar">
-    <a href="index.php" class="logo">Personal<span>Project.</span></a>
-
-    <div class="nav-links">
-        <a href="index.php">Website</a>
+<nav>
+    <h2>Pages & Puree.</h2>
+    <div>
+        <a href="index.php">Home</a>
+        <a href="books.php">Books</a>
+        <a href="about.php">About</a>
         <a href="dashboard.php">Dashboard</a>
-        <a href="index.php#students">Students</a>
-        <a href="add.php" class="nav-button">Add Student +</a>
     </div>
 </nav>
 
-<section class="students">
-    <p class="section-label">ADMINISTRATION</p>
-    <h2>Admin Dashboard</h2>
-    <p class="student-count">Welcome to your management panel.</p>
+<div class="container">
+    <p class="small-title">ADMINISTRATION</p>
+    <h1>Dashboard</h1>
+    <p>Manage your bookstore collection.</p>
 
-    <div class="about-cards">
-        <div class="about-card">
-            <span>👨‍🎓</span>
-            <h3>Total Students</h3>
-            <h2><?= $total ?></h2>
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <p>Total Books</p>
+            <h2><?= $totalBooks ?></h2>
         </div>
 
-        <div class="about-card">
-            <span>📋</span>
-            <h3>Student Records</h3>
-            <h2><?= $total ?></h2>
+        <div class="stat-card">
+            <p>Total Quantity</p>
+            <h2><?= $totalQuantity ?></h2>
         </div>
 
-        <div class="about-card">
-            <span>⚙️</span>
-            <h3>System Status</h3>
-            <h2>Active</h2>
+        <div class="stat-card">
+            <p>Categories</p>
+            <h2><?= $totalCategories ?></h2>
         </div>
     </div>
 
-    <br><br>
-    <div class="student-table">
-        <h2>Recent Students</h2>
+    <a href="add.php" class="btn">+ Add New Book</a>
+    <a href="books.php" class="btn secondary">Manage Books</a>
+</div>
 
-        <div style="overflow-x:auto">
-        <table>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Course</th>
-                <th>Actions</th>
-            </tr>
-
-            <?php if ($students->num_rows > 0): ?>
-                <?php while($row = $students->fetch_assoc()): ?>
-                <tr>
-                    <td><?= $row['id'] ?></td>
-                    <td><?= htmlspecialchars($row['name']) ?></td>
-                    <td><?= htmlspecialchars($row['email']) ?></td>
-                    <td><?= htmlspecialchars($row['phone']) ?></td>
-                    <td><?= htmlspecialchars($row['course']) ?></td>
-                    <td>
-                        <a href="edit.php?id=<?= $row['id'] ?>">Edit</a>
-                        |
-                        <a href="index.php#students">View</a>
-                    </td>
-                </tr>
-                <?php endwhile; ?>
-            <?php else: ?>
-                <tr><td colspan="6">No students found.</td></tr>
-            <?php endif; ?>
-        </table>
-        </div>
-
-        <br>
-        <a href="add.php" class="primary-button">+ Add New Student</a>
-    </div>
-</section>
-
-
+<footer>© 2026 Pages & Puree.</footer>
 
 </body>
 </html>
