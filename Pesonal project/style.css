@@ -418,3 +418,106 @@ nav a:hover {
         height: 190px;
     }
 }
+
+
+/* BOOK IMAGES */
+
+.book-cover {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 4px;
+    transition: .4s;
+}
+
+.book-card:hover .book-cover img {
+    transform: scale(1.05);
+}
+
+/* BOOK DETAILS IMAGE */
+
+.details-image {
+    display: block;
+    width: 220px;
+    height: 300px;
+    object-fit: cover;
+    margin: 20px auto;
+    border-radius: 6px;
+}
+
+/* EDIT PREVIEW */
+
+.edit-preview {
+    width: 150px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin: 10px 0;
+    display: block;
+}
+
+/* DASHBOARD IMAGE */
+
+.table-image {
+    width: 55px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* CRUD BUTTONS */
+
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.actions form {
+    margin: 0;
+}
+
+.edit-btn {
+    background: #b58b5d;
+    color: white;
+    padding: 9px 13px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.delete-btn {
+    background: #bd5146;
+    color: white;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.edit-btn:hover {
+    background: #493326;
+}
+
+.delete-btn:hover {
+    background: #942f26;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+@media(max-width:650px) {
+    .details-image {
+        width: 180px;
+        height: 250px;
+    }
+}
+

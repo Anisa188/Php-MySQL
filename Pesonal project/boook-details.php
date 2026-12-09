@@ -1,4 +1,12 @@
 
+<?php if (!empty($book['image'])): ?>
+    <img
+        class="details-image"
+        src="uploads/<?= rawurlencode(basename($book['image'])) ?>"
+        alt="<?= htmlspecialchars($book['title']) ?>"
+    >
+<?php endif; ?>
+
 <?php
 require_once "config.php";
 
